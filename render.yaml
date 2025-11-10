@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: waha
+    env: docker
+    image:
+      url: devlikeapro/waha:latest
+    plan: starter
+    autoDeploy: true
+    envVars:
+      - key: WAHA_PORT
+        value: 3000
+      - key: WAHA_SESSION_DIR
+        value: /data/sessions
+      - key: WAHA_LOG_LEVEL
+        value: info
+      - key: WAHA_API_KEY
+        generateValue: true
+    disk:
+      name: waha-data
+      mountPath: /data
+      sizeGB: 1
